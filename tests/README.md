@@ -3,9 +3,8 @@
 Golden-тесты для компилятора QnQ v2.2. Версия 2.2 добавляет логические операторы
 `!`/`&&`/`||`, `Break;`/`Continue;`, аргументы командной строки
 (`ArgCount[]`/`Arg[N]`), `Exit[code]`, новые строковые и файловые встроенные
-функции (см. `docs/v2.2-spec.md`). Каталог `tests/` — единственное, что изменяет
-qa-dev; компилятор (`qnq/**`, `qnq_compiler.py`), `analysis/**`, `stdlib.qnq`,
-`calculator.qnq` не трогаются.
+функции (см. `docs/v2.2-spec.md`). Каталог `tests/` изменяется отдельно от
+компилятора (`qnq/**`, `qnq_compiler.py`) и `stdlib.qnq`.
 
 Набор охватывает синтаксис 2.0, все фичи 2.1/2.2 и весь регресс прежних
 дефектов D1–D25.
@@ -271,12 +270,13 @@ Set Run; OpenWrite["out.txt"]; W   # дескриптор — number
 * Вложенные `Run;`: `111_nested_run_expr`.
 * Пустой файл: `001_empty_file`.
 
-### calculator.qnq
+### examples/calculator.qnq
 
 `104_calculator_plus` (+), `105_calculator_mul` (×), `106_calculator_div_zero`
-(деление на 0), `107_calculator_bad_op` (неверная операция). Тесты подключают корневой
-`calculator.qnq` через `Connect; "calculator.qnq"` (раннер ищет файл рядом с
-подключающим и в папке компилятора), поэтому копии калькулятора в `tests/` нет.
+(деление на 0), `107_calculator_bad_op` (неверная операция). Тесты подключают
+`examples/calculator.qnq` через `Connect; "examples/calculator.qnq"` (раннер ищет
+файл рядом с подключающим и в папке компилятора), поэтому копии калькулятора
+в `tests/` нет.
 
 ### Безопасность
 

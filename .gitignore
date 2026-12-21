@@ -9,10 +9,17 @@ __pycache__/
 /tests/_artifacts/
 
 # Perfix: локальный checkout, скачанный Zig и результаты сборки приложений
+/_qemu/
+/_bootstrap/
+/_release/
 /_perfix_ref/
 /_artifacts/
 /build/
+/perfix/
 /perfix/tests/_work/
+
+# Генерируемые файлы self-hosted компилятора
+/selfhost/qnqc.c
 
 # Редакторы
 .vscode/
